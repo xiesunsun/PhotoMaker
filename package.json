@@ -1,0 +1,20 @@
+{
+    "name": "photomaster-ai",
+    "version": "1.0.0",
+    "description": "AI Photo Creation Tool",
+    "main": "electron/main.js",
+    "scripts": {
+        "dev": "concurrently \"npm run backend\" \"npm run frontend\" \"npm run electron\"",
+        "frontend": "cd frontend && npm run dev",
+        "backend": "cd backend && uvicorn main:app --reload --port 8000",
+        "electron": "wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .",
+        "build": "cd frontend && npm run build",
+        "install:all": "npm install && cd frontend && npm install && cd ../backend && pip install -r requirements.txt"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2",
+        "cross-env": "^7.0.3",
+        "electron": "^28.1.0",
+        "wait-on": "^7.2.0"
+    }
+}
